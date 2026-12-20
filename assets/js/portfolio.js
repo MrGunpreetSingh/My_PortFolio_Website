@@ -389,6 +389,59 @@
   }
 
   /**
+   * Project video.
+   *
+   * The source is only attached when the player opens, so the file is never
+   * fetched for visitors who do not press play. It is detached again on close
+   * so playback stops and the download is abandoned.
+   */
+  const vidModal = document.querySelector('.vid-modal');
+  const vidPlayer = vidModal ? vidModal.querySelector('.vid-player') : null;
+
+  if (vidModal && vidPlayer) {
+    let lastTrigger = null;
+
+    const openVideo = (src, title, trigger) => {
+      lastTrigger = trigger || null;
+      vidModal.querySelector('.vid-title').textContent = title || '';
+      vidPlayer.src = src;
+      vidModal.hidden = false;
+      requestAnimationFrame(() => vidModal.classList.add('is-open'));
+      document.body.classList.add('reach-open');
+      vidPlayer.play().catch(() => { /* autoplay blocked; controls are there */ });
+      vidModal.querySelector('.vid-close').focus();
+    };
+
+    const closeVideo = () => {
+      vidModal.classList.remove('is-open');
+      vidPlayer.pause();
+      setTimeout(() => {
+        vidPlayer.removeAttribute('src');
+        vidPlayer.load();
+        vidModal.hidden = true;
+        document.body.classList.remove('reach-open');
+        lastTrigger?.focus();
+      }, 250);
+    };
+
+    document.querySelectorAll('[data-video]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openVideo(btn.dataset.video, btn.dataset.title, btn);
+      });
+    });
+
+    vidModal.querySelector('.vid-close').addEventListener('click', closeVideo);
+
+    vidModal.addEventListener('click', (e) => {
+      if (e.target === vidModal) closeVideo();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !vidModal.hidden) closeVideo();
+    });
+  }
+
+  /**
    * Local time in the sidebar status line
    */
   const clock = document.querySelector('[data-local-time]');

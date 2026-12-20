@@ -2141,7 +2141,135 @@ body.reach-open .rev-bubble .rev-card {
 }
 
 /*--------------------------------------------------------------
-# 14. Shared surfaces
+# 14. Project video
+--------------------------------------------------------------*/
+.pj-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 62%);
+  background: rgba(34, 184, 255, 0.08);
+  color: inherit;
+  cursor: pointer;
+  transition: 0.22s;
+}
+
+.pj-video:hover {
+  border-color: var(--accent-color);
+  background: rgba(34, 184, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.pv-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  color: var(--contrast-color);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.pv-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.pv-text em {
+  font-style: normal;
+  font-family: var(--mono-font);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Player overlay */
+.vid-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 6, 12, 0.88);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.vid-modal.is-open { opacity: 1; }
+.vid-modal[hidden] { display: none; }
+
+.vid-box {
+  width: min(960px, 100%);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b111c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  transform: scale(0.97);
+  transition: transform 0.25s ease;
+}
+
+.vid-modal.is-open .vid-box { transform: none; }
+
+.vid-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.vid-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.vid-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.vid-close:hover { color: var(--heading-color); background: rgba(141, 170, 204, 0.12); }
+
+.vid-player {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 140px);
+  background: #000;
+}
+
+@media (max-width: 575px) {
+  .vid-modal { padding: 12px; }
+  .pj-video { width: 100%; }
+}
+
+/*--------------------------------------------------------------
+# 15. Shared surfaces
 --------------------------------------------------------------*/
 .scroll-top {
   background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
@@ -2157,7 +2285,7 @@ body.reach-open .rev-bubble .rev-card {
 #preloader { background-color: #0a0f18; }
 
 /*--------------------------------------------------------------
-# 15. Accessibility
+# 16. Accessibility
 --------------------------------------------------------------*/
 a:focus-visible,
 button:focus-visible,
@@ -2182,7 +2310,7 @@ summary:focus-visible,
 }
 
 /*--------------------------------------------------------------
-# 16. Responsive
+# 17. Responsive
 --------------------------------------------------------------*/
 @media (max-width: 768px) {
   section,
