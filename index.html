@@ -12,10 +12,8 @@
   <link href="assets/img/favicon.jpeg" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Fonts (self-hosted) -->
+  <link href="assets/css/fonts.css" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -24,8 +22,12 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
+
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- Redesign Layer -->
+  <link href="assets/css/custom.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: iPortfolio
@@ -38,36 +40,53 @@
 
 <body class="index-page">
 
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
   <header id="header" class="header dark-background d-flex flex-column">
     <i class="header-toggle d-xl-none bi bi-list"></i>
 
     <div class="profile-img">
-      <img src="assets/img/my-profile-img.jpg" alt="" class="img-fluid rounded-circle">
+      <img src="assets/img/my-profile-img.jpg" alt="Gunpreet Singh" class="img-fluid rounded-circle">
     </div>
 
     <a href="index.html" class="logo d-flex align-items-center justify-content-center">
       <h1 class="sitename">Gunpreet Singh</h1>
     </a>
 
-    <p>Final-year BCS · Software Developer Co-Op</p>
-    <p>SharpNexus AI · Fredericton, NB</p>
-    <p>React / TypeScript · AI products · Quality-minded shipping</p>
+    <div class="profile-meta">
+      <p>Final-year BCS (Co-op) &#183; University of New Brunswick</p>
+      <p>Tech Project Lead &#183; Government of New Brunswick</p>
+      <p class="pm-stack">Power BI &#183; AI Automation &#183; React / AWS</p>
+    </div>
+
+    <span class="availability"><span class="dot"></span> Open to full-time &#183; May 2027</span>
 
     <div class="social-links text-center">
-      <a href="https://www.linkedin.com/in/gunpreet-singh-/" class="linkedin"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/MrGunpreetSingh" class="github"><i class="bi bi-github"></i></a>
+      <a href="https://www.linkedin.com/in/gunpreet-singh-/" class="linkedin" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/MrGunpreetSingh" class="github" aria-label="GitHub"><i class="bi bi-github"></i></a>
     </div>
 
     <nav id="navmenu" class="navmenu">
       <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#skills"><i class="bi bi-tools navicon"></i> Skills</a></li>
-        <li><a href="#education"><i class="bi bi-mortarboard navicon"></i> Education</a></li>
-        <li><a href="#experience"><i class="bi bi-briefcase navicon"></i> Experience</a></li>
-        <li><a href="#projects"><i class="bi bi-file-earmark-code navicon"></i> Projects</a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+        <li><a href="#hero" class="active"><span class="navnum">01</span><i class="bi bi-house navicon"></i>Home<span class="navpath">~/</span></a></li>
+        <li><a href="#about"><span class="navnum">02</span><i class="bi bi-person navicon"></i>About<span class="navpath">~/about</span></a></li>
+        <li><a href="#skills"><span class="navnum">03</span><i class="bi bi-tools navicon"></i>Skills<span class="navpath">~/stack</span></a></li>
+        <li><a href="#education"><span class="navnum">04</span><i class="bi bi-mortarboard navicon"></i>Education<span class="navpath">~/edu</span></a></li>
+        <li><a href="#experience"><span class="navnum">05</span><i class="bi bi-briefcase navicon"></i>Experience<span class="navpath">~/work</span></a></li>
+        <li><a href="#projects"><span class="navnum">06</span><i class="bi bi-file-earmark-code navicon"></i>Projects<span class="navpath">~/builds</span></a></li>
+        <li><a href="#contact"><span class="navnum">07</span><i class="bi bi-envelope navicon"></i>Contact<span class="navpath">~/hello</span></a></li>
       </ul>
     </nav>
+
+    <a href="#contact" class="resume-btn"><i class="bi bi-download"></i> Download Résumé</a>
+
+
+
+    <div class="status-line">
+      <div class="sl-row"><i class="bi bi-geo-alt"></i> Fredericton, NB · <span data-local-time>--:--</span></div>
+      <div class="sl-row"><i class="bi bi-git"></i> Currently: Technical Intern @ GNB EECD</div>
+    </div>
 
   </header>
 
@@ -100,35 +119,243 @@
 
     </section><!-- /Hero Section -->
 
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container">
+
+        <div class="about-wrap" data-aos="fade-up">
+          <div class="about-text">
+            <p class="about-eyebrow">// 02 &#8212; about</p>
+            <p class="about-lead">Final-year Computer Science student at UNB, combining hands-on software engineering with technology management, data visualisation and AI-driven workflow automation.</p>
+            <p>Alongside my studies I work part-time as a Tech Project Lead with the Government of New Brunswick&#8217;s Department of Education and Early Childhood Development, helping modernise education operations through dashboards and automated workflows. Previously I completed co-op and software engineering internships at SharpNexus and Cvent, shipping production features across agile teams.</p>
+            <p class="about-open"><i class="bi bi-send-check"></i><span>Open to full-time Software Engineering, Data/BI and Tech Consulting roles starting <strong>May 2027</strong>.</span></p>
+          </div>
+
+          <div class="stat-band">
+            <div class="stat">
+              <strong><span data-purecounter-start="0" data-purecounter-end="2" data-purecounter-duration="1" class="purecounter"></span></strong>
+              <span>Co-op / internships</span>
+            </div>
+            <div class="stat">
+              <strong><span data-purecounter-start="0" data-purecounter-end="40" data-purecounter-duration="1" class="purecounter"></span></strong>
+              <span>Production releases</span>
+            </div>
+            <div class="stat">
+              <strong><span data-purecounter-start="0" data-purecounter-end="29" data-purecounter-duration="1" class="purecounter"></span></strong>
+              <span>Technologies used</span>
+            </div>
+            <div class="stat">
+              <strong><span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span></strong>
+              <span>Projects &amp; builds</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- /About Section -->
+
     <!-- Skills Section -->
     <section id="skills" class="skills section light-background">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title" data-aos="fade-up" data-eyebrow="// 03 &#8212; skills">
         <h2>Skills</h2>
-        <p>Self-motivated, final-year student with strong knowledge of various programming languages, software, and platforms.</p>
+        <p>Software engineering, cloud and data tooling &#8212; what I build with day to day, and what I have worked with in coursework.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row skills-content">
-          <div class="col-lg-6">
-            <h4>Professional Skills</h4>
-            <ul>
-              <li><i class="bi bi-check-circle"></i> Strategic Problem-Solver</li>
-              <li><i class="bi bi-check-circle"></i> Agile Learner</li>
-              <li><i class="bi bi-check-circle"></i> Team Collaboration</li>
-              <li><i class="bi bi-check-circle"></i> Dynamic Presenter</li>
-            </ul>
+        <div class="stack-terminal">
+          <div class="st-bar">
+            <span class="st-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="st-title">gunpreet &#8212; zsh &#8212; ~/stack</span>
           </div>
+          <div class="st-body">
+            <p class="st-line"><span class="st-prompt">~/stack &#37;</span> cat stack.json</p>
+            <p class="st-out"><span class="st-key">"building"</span>: <span class="st-val">"Power BI dashboards &#183; AI workflow automation"</span>,</p>
+            <p class="st-out"><span class="st-key">"shipping"</span>: <span class="st-val">"React &#183; TypeScript &#183; AWS &#183; PostgreSQL"</span>,</p>
+            <p class="st-out"><span class="st-key">"studying"</span>: <span class="st-val">"Cloud computing &#183; query processing on LLMs"</span></p>
+          </div>
+        </div>
 
-          <div class="col-lg-6">
-            <h4>Programming Languages</h4>
-            <p>Java, Python, JavaScript, HTML, SQL, MATLAB, C++, C</p>
-            <h4>Technical Tools</h4>
-            <p>Data Structures and Algorithms, Managing Databases, Machine Learning, Microsoft Excel</p>
-            <h4>Operating Systems</h4>
-            <p>Windows, MacOS, Linux</p>
+        <div class="stack-filters" role="group" aria-label="Filter skills by category">
+          <button type="button" class="filter-active" data-filter="*">All</button>
+          <button type="button" data-filter="f-lang">Languages</button>
+          <button type="button" data-filter="f-frame">Frameworks</button>
+          <button type="button" data-filter="f-cloud">Cloud &amp; Data</button>
+          <button type="button" data-filter="f-tool">Tools</button>
+          <button type="button" data-filter="f-os">Platforms</button>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card f-lang" style="--brand: #f89820">
+            <img src="assets/img/tech/java.svg" alt="" aria-hidden="true">
+            <h4>Java</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #4b8bbe">
+            <img src="assets/img/tech/python.svg" alt="" aria-hidden="true">
+            <h4>Python</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #f7df1e">
+            <img src="assets/img/tech/javascript.svg" alt="" aria-hidden="true">
+            <h4>JavaScript</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #3178c6">
+            <img src="assets/img/tech/typescript.svg" alt="" aria-hidden="true">
+            <h4>TypeScript</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #e34f26">
+            <img src="assets/img/tech/html5.svg" alt="" aria-hidden="true">
+            <h4>HTML5</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #1572b6">
+            <img src="assets/img/tech/css3.svg" alt="" aria-hidden="true">
+            <h4>CSS3</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #4479a1">
+            <img src="assets/img/tech/mysql.svg" alt="" aria-hidden="true">
+            <h4>SQL</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #a8b9cc">
+            <img src="assets/img/tech/c.svg" alt="" aria-hidden="true">
+            <h4>C</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #00599c">
+            <img src="assets/img/tech/cplusplus.svg" alt="" aria-hidden="true">
+            <h4>C++</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-lang" style="--brand: #e16737">
+            <img src="assets/img/tech/matlab.svg" alt="" aria-hidden="true">
+            <h4>MATLAB</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-frame" style="--brand: #61dafb">
+            <img src="assets/img/tech/react.svg" alt="" aria-hidden="true">
+            <h4>React</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-frame" style="--brand: #7952b3">
+            <img src="assets/img/tech/bootstrap.svg" alt="" aria-hidden="true">
+            <h4>Bootstrap</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud inv" style="--brand: #ff9900">
+            <img src="assets/img/tech/amazonwebservices.svg" alt="" aria-hidden="true">
+            <h4>AWS</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #4169e1">
+            <img src="assets/img/tech/postgresql.svg" alt="" aria-hidden="true">
+            <h4>PostgreSQL</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #f2c811">
+            <i class="bi bi-bar-chart-fill" aria-hidden="true"></i>
+            <h4>Power BI</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #7c5cff">
+            <i class="bi bi-robot" aria-hidden="true"></i>
+            <h4>AI Agents</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #217346">
+            <i class="bi bi-file-earmark-spreadsheet-fill" aria-hidden="true"></i>
+            <h4>Advanced Excel</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #22b8ff">
+            <i class="bi bi-graph-up" aria-hidden="true"></i>
+            <h4>Data Viz</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #0089d6">
+            <img src="assets/img/tech/azure.svg" alt="" aria-hidden="true">
+            <h4>Azure</h4>
+            <span class="st-tag st-tag-familiar">familiar</span>
+          </div>
+          <div class="stack-card f-cloud" style="--brand: #4285f4">
+            <img src="assets/img/tech/googlecloud.svg" alt="" aria-hidden="true">
+            <h4>GCP</h4>
+            <span class="st-tag st-tag-familiar">familiar</span>
+          </div>
+          <div class="stack-card f-tool" style="--brand: #f05032">
+            <img src="assets/img/tech/git.svg" alt="" aria-hidden="true">
+            <h4>Git</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-tool inv" style="--brand: #ffffff">
+            <img src="assets/img/tech/github.svg" alt="" aria-hidden="true">
+            <h4>GitHub</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-tool" style="--brand: #2684ff">
+            <img src="assets/img/tech/jira.svg" alt="" aria-hidden="true">
+            <h4>Jira</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-tool" style="--brand: #2684ff">
+            <img src="assets/img/tech/confluence.svg" alt="" aria-hidden="true">
+            <h4>Confluence</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-tool" style="--brand: #22c55e">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+            <h4>CI/CD</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-tool" style="--brand: #8a6fbf">
+            <img src="assets/img/tech/eclipse.svg" alt="" aria-hidden="true">
+            <h4>Eclipse</h4>
+            <span class="st-tag st-tag-academic">academic</span>
+          </div>
+          <div class="stack-card f-os" style="--brand: #fcc624">
+            <img src="assets/img/tech/linux.svg" alt="" aria-hidden="true">
+            <h4>Linux</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-os inv" style="--brand: #ffffff">
+            <img src="assets/img/tech/apple.svg" alt="" aria-hidden="true">
+            <h4>macOS</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+          <div class="stack-card f-os" style="--brand: #0078d4">
+            <img src="assets/img/tech/windows11.svg" alt="" aria-hidden="true">
+            <h4>Windows</h4>
+            <span class="st-tag st-tag-prod">prod</span>
+          </div>
+        </div>
+
+        <div class="skills-extra">
+          <div class="skills-extra-col">
+            <h4>Focus areas</h4>
+            <div class="chip-row">
+          <span class="chip">Agile / Scrum Delivery</span>
+          <span class="chip">CI/CD &amp; Production Releases</span>
+          <span class="chip">Data Visualization</span>
+          <span class="chip">AI Workflow Automation</span>
+          <span class="chip">Cloud Architecture</span>
+          <span class="chip">Data Structures &amp; Algorithms</span>
+            </div>
+          </div>
+          <div class="skills-extra-col">
+            <h4>How I work</h4>
+            <div class="chip-row">
+          <span class="chip chip-soft"><i class="bi bi-lightbulb"></i> Strategic problem-solver</span>
+          <span class="chip chip-soft"><i class="bi bi-people"></i> Cross-team collaboration</span>
+          <span class="chip chip-soft"><i class="bi bi-rocket-takeoff"></i> Agile learner</span>
+          <span class="chip chip-soft"><i class="bi bi-mic"></i> Dynamic presenter</span>
+          <span class="chip chip-soft"><i class="bi bi-translate"></i> English &#183; French (studying)</span>
+            </div>
           </div>
         </div>
 
@@ -140,110 +367,199 @@
     <section id="education" class="section">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title" data-aos="fade-up" data-eyebrow="// 04 &#8212; education">
         <h2>Education</h2>
-        <p>Academic background and relevant coursework</p>
+        <p>Academic background, focus areas and campus involvement.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row">
-          <div class="col-lg-12">
-            <h4>University of New Brunswick, Fredericton, NB</h4>
-            <p>Bachelor of Computer Science</p>
-            <p>Expected Graduation: December 2026</p>
-            <p>GPA: 3.3</p>
-            <h5>Relevant Coursework:</h5>
-            <p>Data Structures & Algorithms, Objects & Design, Computer Organization & Programming, Machine Learning, Object-Oriented Programming, Statistics & Applications</p>
+
+        <article class="edu-card">
+          <div class="edu-head">
+            <span class="tl-mark has-logo edu-mark" style="--mark: #c8102e"><img src="assets/img/logos/unb.png" alt="University of New Brunswick logo"></span>
+            <div class="edu-title">
+              <h4>University of New Brunswick</h4>
+              <p>Bachelor of Computer Science <span class="tl-pill">Co-op Program</span></p>
+              <p class="edu-loc">Fredericton, New Brunswick</p>
+            </div>
+            <span class="edu-date">Expected Apr&#8211;May 2027</span>
           </div>
+
+          <div class="edu-meta">
+            <div class="edu-metric"><strong>BCS</strong><span>Degree</span></div>
+            <div class="edu-metric"><strong>Co-op</strong><span>Program stream</span></div>
+            <div class="edu-metric"><strong>3.3</strong><span>GPA</span></div>
+            <div class="edu-metric"><strong>2027</strong><span>Graduating</span></div>
+          </div>
+
+          <h5 class="edu-sub">Focus areas</h5>
+          <div class="edu-focus-grid">
+            <div class="edu-focus"><i class="bi bi-cpu"></i><span>Software Engineering</span></div>
+            <div class="edu-focus"><i class="bi bi-briefcase"></i><span>Technology Management &amp; Entrepreneurship</span></div>
+            <div class="edu-focus"><i class="bi bi-bar-chart"></i><span>Data Visualization</span></div>
+            <div class="edu-focus"><i class="bi bi-cloud"></i><span>Cloud Computing</span></div>
+          </div>
+
+          <h5 class="edu-sub">Relevant coursework</h5>
+          <div class="chip-row">
+            <span class="chip">Data Structures &amp; Algorithms</span>
+            <span class="chip">Objects &amp; Design</span>
+            <span class="chip">Computer Organization &amp; Programming</span>
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Object-Oriented Programming</span>
+            <span class="chip">Statistics &amp; Applications</span>
+          </div>
+        </article>
+
+        <h5 class="edu-sub edu-sub-standalone">Campus &amp; community involvement</h5>
+        <div class="edu-activities">
+            <div class="edu-activity"><i class="bi bi-code-slash"></i><div><strong>Hack Atlantic</strong><span>University of New Brunswick</span></div><em>2026</em></div>
+            <div class="edu-activity"><i class="bi bi-lightbulb"></i><div><strong>Boost Ideation Camp</strong><span>Planet Hatch, Fredericton</span></div><em>2026</em></div>
+            <div class="edu-activity"><i class="bi bi-globe-americas"></i><div><strong>Global Brigades International</strong><span>Volunteer programme</span></div><em>2026</em></div>
         </div>
+
       </div>
 
     </section><!-- /Education Section -->
 
     <!-- Experience Section -->
-    <section id="experience" class="section light-background">
+    <section id="experience" class="experience section light-background">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title" data-aos="fade-up" data-eyebrow="// 05 &#8212; experience">
         <h2>Experience</h2>
-        <p>Professional work experience and responsibilities</p>
+        <p>Software engineering, data and technology management roles. Select a role to open it.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row">
-          <div class="col-lg-12 experience-list">
-            <details class="experience-item mb-3">
-              <summary class="experience-summary">
-                <div class="experience-heading">
-                  <h4>Software Developer Co-Op/PEP</h4>
-                  <h5>SharpNexus AI, Fredericton, NB</h5>
-                  <p><em>January 2026 - Present</em></p>
+        <div class="timeline">
+          <details class="tl-item" open>
+            <summary class="tl-summary">
+              <span class="tl-mark has-logo" style="--mark: #1d4e89"><img src="assets/img/logos/gnb.png" alt="Government of New Brunswick logo"><span class="tl-live" title="Current role"></span></span>
+              <div class="tl-head">
+                <div class="tl-top">
+                  <h4>Tech Project Lead</h4>
+                  <span class="tl-date">Jan 2027 &#8211; Present</span>
                 </div>
-                <i class="bi bi-chevron-down experience-arrow" aria-hidden="true"></i>
-              </summary>
-              <div class="experience-details">
-                <ul>
-                  <li>Developed and maintained features across an AI training platform’s React/TypeScript frontend — call simulation, assessments, insights, auth, and user/team admin — shipping frequent improvements from tickets through code review and release.</li>
-                  <li>Debugged complex browser and media issues (camera, recording, upload, playback) and collaborated with QA on staging/device validation to deliver reliable cross-browser behaviour.</li>
-                  <li>Worked in an Agile product team — clarified requirements, iterated on feedback when fixes needed follow-up, and communicated progress so changes could be tested and deployed across environments.</li>
-                </ul>
+                <p class="tl-company">Government of New Brunswick &#183; Fredericton, NB <span class="tl-pill">Part-time</span></p>
+                <span class="tl-sub">Dept. of Education &amp; Early Childhood Development</span>
+                <p class="tl-impact">Modernising education operations through Power BI dashboards and AI-driven workflow automation.</p>
+                <div class="tl-chips"><span>Power BI</span><span>AI Agents</span><span>Data Viz</span><span>Stakeholder Mgmt</span></div>
               </div>
-            </details>
-
-            <details class="experience-item mb-3">
-              <summary class="experience-summary">
-                <div class="experience-heading">
-                  <h4>Program management Intern-Co-Op</h4>
-                  <h5>Cvent, Fredericton, NB</h5>
-                  <p><em>May2025 - Sep2025</em></p>
+              <i class="bi bi-chevron-down tl-arrow" aria-hidden="true"></i>
+            </summary>
+            <div class="tl-body">
+              
+              <ul class="tl-bullets">
+                  <li>Design and build interactive dashboards and data visualisations in Power BI to support operational reporting and decision-making.</li>
+                  <li>Automate manual, Excel-heavy workflows using AI agents, custom tooling and scripting to reduce repetitive administrative work.</li>
+                  <li>Collaborate with stakeholders and represent the department in corporate school and planning meetings, translating business needs into technical solutions.</li>
+              </ul>
+                <div class="tl-visual"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i><i class="bi bi-robot" aria-hidden="true"></i><i class="bi bi-file-earmark-spreadsheet-fill" aria-hidden="true"></i></div>
+            </div>
+          </details>
+          <details class="tl-item">
+            <summary class="tl-summary">
+              <span class="tl-mark has-logo" style="--mark: #22b8ff"><img src="assets/img/logos/sharpnexus.png" alt="SharpNexus logo"></span>
+              <div class="tl-head">
+                <div class="tl-top">
+                  <h4>Software Engineer Co-op / Intern</h4>
+                  <span class="tl-date">Jan 2026 &#8211; Dec 2026</span>
                 </div>
-                <i class="bi bi-chevron-down experience-arrow" aria-hidden="true"></i>
-              </summary>
-              <div class="experience-details">
-                <ul>
-                  <li>Automated team health reporting by integrating Roo, MCP, and Jira API to generate Confluence pages with sprint data.</li>
-                  <li>Supported API Development team by coordinating Agile ceremonies (daily stand-ups, retrospectives, tickets refinements and 1:1s).</li>
+                <p class="tl-company">SharpNexus AI &#183; Fredericton, NB <span class="tl-pill">1 year</span></p>
+                
+                <p class="tl-impact">Full-stack delivery on an AI training platform &#8212; React/TypeScript frontend through to AWS and PostgreSQL services.</p>
+                <div class="tl-chips"><span>React</span><span>TypeScript</span><span>AWS</span><span>PostgreSQL</span></div>
+              </div>
+              <i class="bi bi-chevron-down tl-arrow" aria-hidden="true"></i>
+            </summary>
+            <div class="tl-body">
+              <div class="tl-metrics"><div class="tl-metric"><strong>40</strong><span>production releases</span></div><div class="tl-metric"><strong>7-8</strong><span>person agile team</span></div><div class="tl-metric"><strong>5</strong><span>product areas</span></div></div>
+              <ul class="tl-bullets">
+                  <li>Contributed to approximately 40 production releases over one year as part of a 7&#8211;8 person agile engineering team.</li>
+                  <li>Developed and maintained features across the platform&#8217;s React/TypeScript frontend &#8212; call simulation, assessments, insights, auth, and user/team admin.</li>
+                  <li>Developed, maintained and optimised cloud-backed services and data workflows using AWS (S3, DynamoDB) and PostgreSQL.</li>
+                  <li>Debugged complex browser and media issues (camera, recording, upload, playback) and worked with QA on staging and device validation for reliable cross-browser behaviour.</li>
+                  <li>Participated in code reviews, sprint planning and end-to-end feature delivery in a fast-paced release environment.</li>
+              </ul>
+                <div class="tl-visual"><img src="assets/img/tech/react.svg" alt="" aria-hidden="true"><img src="assets/img/tech/typescript.svg" alt="" aria-hidden="true"><img src="assets/img/tech/amazonwebservices.svg" alt="" aria-hidden="true"><img src="assets/img/tech/postgresql.svg" alt="" aria-hidden="true"><img src="assets/img/tech/git.svg" alt="" aria-hidden="true"></div>
+            </div>
+          </details>
+          <details class="tl-item">
+            <summary class="tl-summary">
+              <span class="tl-mark has-logo" style="--mark: #b5177f"><img src="assets/img/logos/cvent.png" alt="Cvent logo"></span>
+              <div class="tl-head">
+                <div class="tl-top">
+                  <h4>Program Management Intern &#8211; Co-op</h4>
+                  <span class="tl-date">May 2025 &#8211; Sep 2025</span>
+                </div>
+                <p class="tl-company">Cvent &#183; Fredericton, NB <span class="tl-pill">4 months</span></p>
+                
+                <p class="tl-impact">Automated team health reporting by wiring Roo, MCP and the Jira API into Confluence.</p>
+                <div class="tl-chips"><span>Jira API</span><span>MCP</span><span>Confluence</span><span>Agile</span></div>
+              </div>
+              <i class="bi bi-chevron-down tl-arrow" aria-hidden="true"></i>
+            </summary>
+            <div class="tl-body">
+              <div class="tl-metrics"><div class="tl-metric"><strong>3</strong><span>systems integrated</span></div><div class="tl-metric"><strong>4</strong><span>months</span></div></div>
+              <ul class="tl-bullets">
+                  <li>Automated team health reporting by integrating Roo, MCP, and the Jira API to generate Confluence pages with sprint data.</li>
+                  <li>Supported the API Development team by coordinating Agile ceremonies &#8212; daily stand-ups, retrospectives, ticket refinements and 1:1s.</li>
                   <li>Facilitated team bonding sessions and cross-team collaboration to strengthen communication and delivery.</li>
-                </ul>
-              </div>
-            </details>
-
-            <details class="experience-item mb-3">
-              <summary class="experience-summary">
-                <div class="experience-heading">
+              </ul>
+                <div class="tl-visual"><img src="assets/img/tech/jira.svg" alt="" aria-hidden="true"><img src="assets/img/tech/confluence.svg" alt="" aria-hidden="true"><img src="assets/img/tech/python.svg" alt="" aria-hidden="true"><img src="assets/img/tech/git.svg" alt="" aria-hidden="true"></div>
+            </div>
+          </details>
+          <details class="tl-item">
+            <summary class="tl-summary">
+              <span class="tl-mark has-logo" style="--mark: #c8102e"><img src="assets/img/logos/unb.png" alt="University of New Brunswick logo"><span class="tl-live" title="Current role"></span></span>
+              <div class="tl-head">
+                <div class="tl-top">
                   <h4>Private Tutor</h4>
-                  <h5>UNB, Fredericton, NB</h5>
-                  <p><em>January 2023 - Present</em></p>
+                  <span class="tl-date">Jan 2023 &#8211; Present</span>
                 </div>
-                <i class="bi bi-chevron-down experience-arrow" aria-hidden="true"></i>
-              </summary>
-              <div class="experience-details">
-                <ul>
-                  <li>Delivered tailored one-on-one instruction in mathematics and foundational Computer Science courses, focusing on algorithms, data structures, and problem-solving techniques.</li>
-                  <li>Designed customized learning plans and innovative teaching strategies to simplify complex topics, empowering students to achieve academic excellence.</li>
-                  <li>Cultivated a collaborative and engaging learning environment, resulting in significant improvements in student performance and confidence in technical subjects.</li>
-                </ul>
+                <p class="tl-company">University of New Brunswick &#183; Fredericton, NB <span class="tl-pill">Part-time</span></p>
+                
+                <p class="tl-impact">One-on-one instruction in mathematics and foundational Computer Science.</p>
+                <div class="tl-chips"><span>Algorithms</span><span>Data Structures</span><span>Mathematics</span></div>
               </div>
-            </details>
-
-            <details class="experience-item">
-              <summary class="experience-summary">
-                <div class="experience-heading">
+              <i class="bi bi-chevron-down tl-arrow" aria-hidden="true"></i>
+            </summary>
+            <div class="tl-body">
+              
+              <ul class="tl-bullets">
+                  <li>Delivered tailored one-on-one instruction in mathematics and foundational Computer Science courses, focusing on algorithms, data structures and problem-solving techniques.</li>
+                  <li>Designed customised learning plans and teaching strategies to simplify complex topics.</li>
+                  <li>Cultivated a collaborative learning environment, improving student performance and confidence in technical subjects.</li>
+              </ul>
+                <div class="tl-visual"><img src="assets/img/tech/java.svg" alt="" aria-hidden="true"><img src="assets/img/tech/python.svg" alt="" aria-hidden="true"><img src="assets/img/tech/cplusplus.svg" alt="" aria-hidden="true"></div>
+            </div>
+          </details>
+          <details class="tl-item">
+            <summary class="tl-summary">
+              <span class="tl-mark has-logo" style="--mark: #c8102e"><img src="assets/img/logos/unbsu.png" alt="UNB Student Union logo"></span>
+              <div class="tl-head">
+                <div class="tl-top">
                   <h4>Student Counselor, Faculty of Computer Science</h4>
-                  <h5>UNB, Fredericton, NB</h5>
-                  <p><em>January 2023 - April 2024</em></p>
+                  <span class="tl-date">Jan 2023 &#8211; Apr 2024</span>
                 </div>
-                <i class="bi bi-chevron-down experience-arrow" aria-hidden="true"></i>
-              </summary>
-              <div class="experience-details">
-                <ul>
-                  <li>Represented constituencies for the Faculty of Computer Science in all the major decisions of the UNB Student Union.</li>
-                  <li>Contributed to union operations by budget planning and financial management.</li>
-                  <li>Regularly connected with faculty for updates and coordinated student events.</li>
-                </ul>
+                <p class="tl-company">UNB Student Union &#183; Fredericton, NB <span class="tl-pill">16 months</span></p>
+                
+                <p class="tl-impact">Represented the Faculty of Computer Science in UNB Student Union decisions.</p>
+                <div class="tl-chips"><span>Governance</span><span>Budget Planning</span><span>Events</span></div>
               </div>
-            </details>
-          </div>
+              <i class="bi bi-chevron-down tl-arrow" aria-hidden="true"></i>
+            </summary>
+            <div class="tl-body">
+              
+              <ul class="tl-bullets">
+                  <li>Represented constituencies for the Faculty of Computer Science in all major decisions of the UNB Student Union.</li>
+                  <li>Contributed to union operations through budget planning and financial management.</li>
+                  <li>Connected regularly with faculty for updates and coordinated student events.</li>
+              </ul>
+                <div class="tl-visual"><i class="bi bi-people" aria-hidden="true"></i><i class="bi bi-cash-coin" aria-hidden="true"></i><i class="bi bi-calendar-event" aria-hidden="true"></i></div>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -253,51 +569,141 @@
     <section id="projects" class="portfolio section">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title" data-aos="fade-up" data-eyebrow="// 06 &#8212; projects">
         <h2>Projects</h2>
         <p>A selection of significant projects demonstrating my technical skills and problem-solving abilities.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row gy-4">
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon flex-shrink-0"><i class="bi bi-database"></i></div>
-            <div>
-              <h4 class="title">Query Processing on LLMs</h4>
-              <p class="description">Exploring the implementation of complex queries (range, aggregate, join, order-by) on Large Language Models like Gemma and Llama.</p>
-              <ul>
-                <li>Integrating Apache Calcite with LLMs to enable structured query processing on unstructured data.</li>
-                <li>Developing a simple prototype to demonstrate the feasibility of supporting advanced queries within LLMs.</li>
-                <li>Enhancing data manipulation capabilities of language models.</li>
-              </ul>
+        <!-- Featured project -->
+        <article class="pj-featured">
+          <div class="pj-featured-body">
+            <span class="pj-badge">Featured &#183; Research</span>
+            <h3>Query Processing on LLMs</h3>
+            <p class="pj-lead">Can a language model answer the kind of structured query a database takes for granted &#8212; range, aggregate, join, order-by &#8212; over unstructured text?</p>
+
+            <div class="pj-par">
+              <div>
+                <h5>Problem</h5>
+                <p>Large language models hold enormous unstructured knowledge but have no query engine. Asking one to aggregate or join across its content gives unreliable, unverifiable answers.</p>
+              </div>
+              <div>
+                <h5>Approach</h5>
+                <p>Integrate Apache Calcite &#8212; a mature SQL parser and query planner &#8212; in front of open models such as Gemma and Llama, so a parsed relational plan drives how the model is asked.</p>
+              </div>
+              <div>
+                <h5>Result</h5>
+                <p>A working prototype demonstrating that advanced query types can be supported against an LLM, extending the data-manipulation capability of language models.</p>
+              </div>
+            </div>
+
+            <div class="pj-stack">
+              <img src="assets/img/tech/python.svg" alt="Python" title="Python">
+              <img src="assets/img/tech/java.svg" alt="Java" title="Java">
+              <img src="assets/img/tech/mysql.svg" alt="SQL" title="SQL">
+              <span class="pj-chip">Apache Calcite</span>
+              <span class="pj-chip">Gemma</span>
+              <span class="pj-chip">Llama</span>
             </div>
           </div>
-          
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon flex-shrink-0"><i class="bi bi-cash-coin"></i></div>
-            <div>
-              <h4 class="title">Family Financial Tracking System</h4>
-              <p class="description">Collaborated within a team to design and implement a comprehensive financial tracking system, leveraging Eclipse, C, and Java.</p>
-              <ul>
-                <li>Utilized Git and GitHub for version control and seamless collaboration.</li>
-                <li>Developed core features including expense categorization, budget tracking, and report generation.</li>
-              </ul>
-            </div>
+
+          <div class="pj-featured-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 300" role="img" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pjg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22b8ff"/>
+                  <stop offset="100%" stop-color="#7c5cff"/>
+                </linearGradient>
+              </defs>
+              <g font-family="ui-monospace, monospace" font-size="11">
+                <rect x="40" y="12" width="240" height="44" rx="9" fill="#101a28" stroke="#22b8ff" stroke-opacity=".45"/>
+                <text x="160" y="32" fill="#c3cfdd" text-anchor="middle">SQL-style query</text>
+                <text x="160" y="47" fill="#8296ad" text-anchor="middle" font-size="9.5">range &#183; aggregate &#183; join &#183; order-by</text>
+
+                <path d="M160 56 L160 84" stroke="url(#pjg)" stroke-width="2"/>
+                <path d="M155 78 L160 86 L165 78" fill="url(#pjg)"/>
+
+                <rect x="40" y="88" width="240" height="44" rx="9" fill="#101a28" stroke="#7c5cff" stroke-opacity=".5"/>
+                <text x="160" y="108" fill="#c3cfdd" text-anchor="middle">Apache Calcite</text>
+                <text x="160" y="123" fill="#8296ad" text-anchor="middle" font-size="9.5">parse &#8594; relational plan</text>
+
+                <path d="M160 132 L160 160" stroke="url(#pjg)" stroke-width="2"/>
+                <path d="M155 154 L160 162 L165 154" fill="url(#pjg)"/>
+
+                <rect x="40" y="164" width="240" height="52" rx="9" fill="#101a28" stroke="#22b8ff" stroke-opacity=".45"/>
+                <text x="160" y="186" fill="#c3cfdd" text-anchor="middle">LLM</text>
+                <text x="160" y="202" fill="#8296ad" text-anchor="middle" font-size="9.5">Gemma &#183; Llama</text>
+
+                <path d="M160 216 L160 244" stroke="url(#pjg)" stroke-width="2"/>
+                <path d="M155 238 L160 246 L165 238" fill="url(#pjg)"/>
+
+                <rect x="40" y="248" width="240" height="40" rx="9" fill="#0d2a1e" stroke="#22c55e" stroke-opacity=".45"/>
+                <text x="160" y="273" fill="#7ee8a8" text-anchor="middle">structured result</text>
+              </g>
+            </svg>
           </div>
-          
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon flex-shrink-0"><i class="bi bi-globe"></i></div>
-            <div>
-              <h4 class="title">Personal Portfolio Website</h4>
-              <p class="description">Designed and developed a personal portfolio website using HTML, CSS, and JavaScript to showcase my skills and projects.</p>
-              <ul>
-                <li>Created a clean and user-friendly interface.</li>
-                <li>Ensured responsive design across devices.</li>
-                <li>Optimized website performance.</li>
-              </ul>
+        </article>
+
+        <!-- Other projects -->
+        <div class="pj-grid">
+
+          <article class="pj-card">
+            <div class="pj-card-icon"><i class="bi bi-cash-coin"></i></div>
+            <h4>Family Financial Tracking System</h4>
+            <p>A comprehensive financial tracking system built with a team &#8212; expense categorization, budget tracking and report generation.</p>
+            <ul class="pj-points">
+              <li>Designed and implemented core features in C and Java</li>
+              <li>Used Git and GitHub for version control and collaboration</li>
+            </ul>
+            <div class="pj-stack">
+              <img src="assets/img/tech/c.svg" alt="C" title="C">
+              <img src="assets/img/tech/java.svg" alt="Java" title="Java">
+              <img src="assets/img/tech/eclipse.svg" alt="Eclipse" title="Eclipse">
+              <img src="assets/img/tech/git.svg" alt="Git" title="Git">
             </div>
-          </div>
+          </article>
+
+          <article class="pj-card">
+            <div class="pj-card-icon"><i class="bi bi-globe2"></i></div>
+            <h4>Personal Portfolio Website</h4>
+            <p>This site. A hand-built, fully static portfolio &#8212; no framework, no build step, self-hosted fonts and a custom dark interface.</p>
+            <ul class="pj-points">
+              <li>Custom CSS layer over a Bootstrap base, zero runtime dependencies</li>
+              <li>Responsive, keyboard-navigable and motion-safe</li>
+            </ul>
+            <div class="pj-stack">
+              <img src="assets/img/tech/html5.svg" alt="HTML5" title="HTML5">
+              <img src="assets/img/tech/css3.svg" alt="CSS3" title="CSS3">
+              <img src="assets/img/tech/javascript.svg" alt="JavaScript" title="JavaScript">
+              <img src="assets/img/tech/bootstrap.svg" alt="Bootstrap" title="Bootstrap">
+            </div>
+            <a class="pj-link" href="https://github.com/MrGunpreetSingh/My_PortFolio_Website" target="_blank" rel="noopener">
+              <i class="bi bi-github"></i> View source
+            </a>
+          </article>
+
+        </div>
+
+        <h5 class="edu-sub edu-sub-standalone">Hackathons &amp; entrepreneurship</h5>
+        <div class="pj-grid">
+
+          <article class="pj-card pj-card-sm">
+            <div class="pj-card-icon"><i class="bi bi-lightning-charge"></i></div>
+            <h4>Veritas.ai</h4>
+            <p class="pj-where">Hack Atlantic &#183; University of New Brunswick &#183; September 2026</p>
+            <p>An AI-focused hackathon project, registered and submitted under tight time constraints.</p>
+            <div class="pj-stack"><span class="pj-chip">Hackathon</span><span class="pj-chip">AI</span></div>
+          </article>
+
+          <article class="pj-card pj-card-sm">
+            <div class="pj-card-icon"><i class="bi bi-rocket-takeoff"></i></div>
+            <h4>Boost Ideation Camp &#8212; Team JEET</h4>
+            <p class="pj-where">Planet Hatch, Fredericton &#183; January 2026</p>
+            <p>An intensive entrepreneurship and ideation programme, culminating in a final pitch presentation with Team JEET on 19 January 2026.</p>
+            <div class="pj-stack"><span class="pj-chip">Entrepreneurship</span><span class="pj-chip">Pitching</span></div>
+          </article>
+
         </div>
 
       </div>
@@ -308,59 +714,187 @@
     <section id="contact" class="contact section light-background">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title" data-aos="fade-up" data-eyebrow="// 07 &#8212; contact">
         <h2>Contact</h2>
         <p>Feel free to reach out for professional opportunities or collaborations.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="contact-grid">
 
-        <div class="row gy-4">
-
-          <div class="col-lg-6">
-
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Email</h3>
-                  <p>gunpreet.singh@unb.ca</p>
-                </div>
-              </div>
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-telephone flex-shrink-0"></i>
-                <div>
-                  <h3>Phone</h3>
-                  <p>506-897-3955</p>
-                </div>
-              </div>
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-linkedin flex-shrink-0"></i>
-                <div>
-                  <h3>LinkedIn</h3>
-                  <p><a href="https://www.linkedin.com/in/gunpreet-singh-/">linkedin.com/in/gunpreet-singh-/</a></p>
-                </div>
-              </div>
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
-                <i class="bi bi-github flex-shrink-0"></i>
-                <div>
-                  <h3>GitHub</h3>
-                  <p><a href="https://github.com/MrGunpreetSingh">MrGunpreetSingh</a></p>
-                </div>
-              </div>
-            </div>
+          <!-- Address assembled by portfolio.js so it is not sitting in the
+               markup for scrapers to harvest. -->
+          <div class="contact-card" data-contact="email" data-user="gunpreet.singh" data-domain="unb.ca">
+            <i class="bi bi-envelope"></i>
+            <h3>Email</h3>
+            <p class="contact-value">gunpreet.singh <span class="at">[at]</span> unb.ca</p>
           </div>
 
-        </div>
+          <div class="contact-card" data-contact="tel" data-a="506" data-b="897" data-c="3955">
+            <i class="bi bi-telephone"></i>
+            <h3>Phone</h3>
+            <p class="contact-value">506 &#183; 897 &#183; 3955</p>
+          </div>
 
+          <a class="contact-card" href="https://www.linkedin.com/in/gunpreet-singh-/" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin"></i>
+            <h3>LinkedIn</h3>
+            <p class="contact-value">in/gunpreet-singh-</p>
+          </a>
+
+          <a class="contact-card" href="https://github.com/MrGunpreetSingh" target="_blank" rel="noopener">
+            <i class="bi bi-github"></i>
+            <h3>GitHub</h3>
+            <p class="contact-value">MrGunpreetSingh</p>
+          </a>
+
+        </div>
       </div>
 
     </section><!-- /Contact Section -->
 
   </main>
+
+
+
+  <!-- Drifting recommendations. The .rev-sky layer is decorative; the source
+       list below stays in the accessibility tree for screen readers. -->
+  <div class="rev-sky" aria-hidden="true"></div>
+
+  <div class="rev-source visually-hidden" aria-label="Recommendations">
+      <figure class="rev-card">
+        <blockquote>He takes feedback well, digs in until he understands the problem, and doesn&#8217;t call something done until he&#8217;s tested it properly.</blockquote>
+        <figcaption>
+          <span class="rev-name">Jonathan Murray</span>
+          <span class="rev-role">Senior Software Developer &#183; Mentor</span>
+        </figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>A dedicated and reliable developer. He takes ownership of his responsibilities and requires minimal supervision &#8212; I would gladly recommend him to any team.</blockquote>
+        <figcaption>
+          <span class="rev-name">Rowell</span>
+          <span class="rev-role">Senior Software Engineer &#183; SharpNexus</span>
+        </figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>Such a great teammate over the past year &#8212; really proud of everything you&#8217;ve accomplished here.</blockquote>
+        <figcaption>
+          <span class="rev-name">Jeno</span>
+          <span class="rev-role">Senior Software Developer &#183; SharpNexus</span>
+        </figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>Thanks for all your hard work Gunpreet. Hope to work with you again in the future!</blockquote>
+        <figcaption>
+          <span class="rev-name">Mike LeBlanc</span>
+          <span class="rev-role">CEO &#183; SharpNexus</span>
+        </figcaption>
+      </figure>
+      <figure class="rev-card">
+        <blockquote>Brilliant, and he takes his work seriously. He approaches an idea or a problem with quick analysis and great insight &#8212; a strong team player and team manager. Great to work with on my personal project.</blockquote>
+        <figcaption>
+          <span class="rev-name">Gursimar Singh</span>
+          <span class="rev-role">TD</span>
+        </figcaption>
+      </figure>
+  </div>
+
+  <!-- Reach out -->
+  <button type="button" class="reach-btn" aria-expanded="false" aria-controls="reach-panel">
+    <i class="bi bi-chat-dots" aria-hidden="true"></i><span>Reach out</span>
+  </button>
+
+  <div class="reach-panel" id="reach-panel" role="dialog" aria-label="Get in touch" hidden>
+    <div class="reach-head">
+      <h3>How can I help?</h3>
+      <button type="button" class="reach-close" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="reach-body">
+      <div class="reach-menu" data-view="menu">
+          <button type="button" class="reach-opt" data-open="question">
+            <i class="bi bi-question-circle ro-icon"></i>
+            <span class="ro-text"><strong>Ask me anything</strong><em>A quick question, any topic</em></span>
+            <i class="bi bi-chevron-right ro-go"></i>
+          </button>
+          <button type="button" class="reach-opt" data-open="feedback">
+            <i class="bi bi-chat-heart ro-icon"></i>
+            <span class="ro-text"><strong>Leave feedback</strong><em>Thoughts on the site or my work</em></span>
+            <i class="bi bi-chevron-right ro-go"></i>
+          </button>
+          <button type="button" class="reach-opt" data-open="work">
+            <i class="bi bi-briefcase ro-icon"></i>
+            <span class="ro-text"><strong>Work with me</strong><em>Roles, projects, collaborations</em></span>
+            <i class="bi bi-chevron-right ro-go"></i>
+          </button>
+      </div>
+
+        <form class="reach-form" data-view="question" novalidate hidden>
+          <button type="button" class="rf-back"><i class="bi bi-arrow-left"></i> Back</button>
+          <h4>Ask me anything</h4>
+          <label class="rf-field">
+            <span>Your name</span>
+            <input type="text" name="name" required placeholder="Jane Doe">
+          </label>
+          <label class="rf-field">
+            <span>Your email</span>
+            <input type="email" name="email" required placeholder="jane@example.com">
+          </label>
+          <label class="rf-field">
+            <span>Your question</span>
+            <textarea name="message" rows="4" required placeholder="What would you like to know?"></textarea>
+          </label>
+          <input type="hidden" name="topic" value="Ask me anything">
+          <button type="submit" class="rf-send">Send <i class="bi bi-send"></i></button>
+        </form>
+        <form class="reach-form" data-view="feedback" novalidate hidden>
+          <button type="button" class="rf-back"><i class="bi bi-arrow-left"></i> Back</button>
+          <h4>Leave feedback</h4>
+          <label class="rf-field">
+            <span>Your name <span class="rf-opt">(optional)</span></span>
+            <input type="text" name="name" placeholder="Jane Doe">
+          </label>
+          <label class="rf-field">
+            <span>Your email <span class="rf-opt">(optional)</span></span>
+            <input type="email" name="email" placeholder="jane@example.com">
+          </label>
+          <label class="rf-field">
+            <span>Your feedback</span>
+            <textarea name="message" rows="4" required placeholder="What did you think of the site or the work?"></textarea>
+          </label>
+          <input type="hidden" name="topic" value="Leave feedback">
+          <button type="submit" class="rf-send">Send <i class="bi bi-send"></i></button>
+        </form>
+        <form class="reach-form" data-view="work" novalidate hidden>
+          <button type="button" class="rf-back"><i class="bi bi-arrow-left"></i> Back</button>
+          <h4>Work with me</h4>
+          <label class="rf-field">
+            <span>Your name</span>
+            <input type="text" name="name" required placeholder="Jane Doe">
+          </label>
+          <label class="rf-field">
+            <span>Your email</span>
+            <input type="email" name="email" required placeholder="jane@example.com">
+          </label>
+          <label class="rf-field">
+            <span>Company or organisation <span class="rf-opt">(optional)</span></span>
+            <input type="text" name="company" placeholder="Acme Inc.">
+          </label>
+          <label class="rf-field">
+            <span>What you are looking for</span>
+            <textarea name="message" rows="4" required placeholder="Role, project or collaboration — a few lines is plenty."></textarea>
+          </label>
+          <input type="hidden" name="topic" value="Work with me">
+          <button type="submit" class="rf-send">Send <i class="bi bi-send"></i></button>
+        </form>
+
+      <div class="reach-done" data-view="done" hidden>
+        <i class="bi bi-check-circle" aria-hidden="true"></i>
+        <p class="rd-title">Sent</p>
+        <p class="rd-note"></p>
+      </div>
+    </div>
+  </div>
 
   <footer id="footer" class="footer position-relative light-background">
 
@@ -392,6 +926,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/portfolio.js"></script>
 
 </body>
 
